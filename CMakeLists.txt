@@ -11,12 +11,15 @@ endif()
 
 add_compile_options(
   -Wall -Wextra -Wpedantic
-  $<$<CONFIG:Release>:-O3;-DNDEBUG;-march=native>
-  $<$<CONFIG:Debug>:-g;-fsanitize=thread;-fsanitize=address>
+  $<$<CONFIG:Release>:-O3>
+  $<$<CONFIG:Release>:-DNDEBUG>
+  $<$<CONFIG:Release>:-march=native>
+  $<$<CONFIG:Debug>:-g>
+  $<$<CONFIG:Debug>:-fsanitize=address>
 )
 
 add_link_options(
-  $<$<CONFIG:Debug>:-fsanitize=thread;-fsanitize=address>
+  $<$<CONFIG:Debug>:-fsanitize=address>
 )
 
 add_executable(threadpool_demo src/main.cpp)

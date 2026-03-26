@@ -107,7 +107,7 @@ int main() {
     // Demo 4: Exception propagation through futures
     // -------------------------------------------------------------------
     {
-        auto bad_future = pool.submit([] -> int {
+        auto bad_future = pool.submit([]() -> int {
             throw std::runtime_error("intentional error in worker thread");
             return 0;
         });

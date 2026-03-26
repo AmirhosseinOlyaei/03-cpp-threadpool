@@ -46,7 +46,8 @@ public:
     ThreadPool(const ThreadPool&)            = delete;
     ThreadPool& operator=(const ThreadPool&) = delete;
 
-    template <std::invocable F, typename... Args>
+    template <typename F, typename... Args>
+        requires std::invocable<F, Args...>
     auto submit(F&& f, Args&&... args)
         -> std::future<std::invoke_result_t<F, Args...>>
     {
